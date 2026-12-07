@@ -49,16 +49,19 @@ def part_one(file: str):
     total = 0
     for barcode in barcodes:
         n = min_instructions(barcode)
-        print(barcode["original"], n)
+        #print(barcode["original"], n)
         total += n
 
     print("Total:", total)
 
 def part_two(file: str):
     raw_data = get_raw_data(file)
-
-    for value in raw_data:
-        print(value)
+    big_barcode = ''.join(raw_data)
+    print(big_barcode)
+    barcode = parse_barcode_info(big_barcode)
+    print(barcode)
+    total = min_instructions(barcode)
+    print("Total:", total)
 
 
 
@@ -67,5 +70,5 @@ if __name__ == "__main__":
     print("=== Part 1 Input ==")
     part_one("input.txt")
 
-    # print("=== Part 2 Input ==")
-    # part_two("input.txt")
+    print("=== Part 2 Input ==")
+    part_two("input.txt")
